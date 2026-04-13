@@ -1,0 +1,63 @@
+PROJECT SUMMARY — CAFE SALES DATA PIPELINE
+===========================================
+
+GOAL:
+Build a complete, production-style data engineering pipeline for a café
+business — from raw messy data to a business intelligence dashboard and
+machine learning revenue forecast.
+
+---
+
+DATA:
+- Source: Single CSV file (dirty_cafe_sales.csv)
+- Columns: Transaction ID, Item, Quantity, Price Per Unit, Total Spent,
+  Payment Method, Location, Transaction Date
+- Contains real-world data quality issues (nulls, duplicates, wrong types)
+
+---
+
+PIPELINE LAYERS:
+- Bronze: Raw CSV ingested into PostgreSQL as-is (no cleaning)
+- Silver: Data cleaned and validated using Python/pandas
+- Gold: 7 analytics-ready tables built using SQL
+- Power BI: 4-page interactive dashboard connected to Gold layer
+- ML: 3 regression models trained; best model forecasts future revenue
+
+---
+
+TOOLS USED:
+- Python (pandas, numpy, scikit-learn, xgboost, SQLAlchemy, psycopg2,
+  matplotlib, seaborn, joblib)
+- PostgreSQL 15 with pgAdmin 4
+- Power BI Desktop
+- VS Code
+- Git + GitHub
+
+---
+
+OUTCOME:
+- A fully functional Bronze → Silver → Gold data warehouse in PostgreSQL
+- A 4-page Power BI dashboard with KPIs, trend analysis, product
+  performance, and payment/location insights
+- A trained Linear Regression model that forecasts daily café revenue
+  for the next 7 and 30 days
+- All predictions stored back in PostgreSQL (gold.sales_predictions)
+
+---
+
+KEY MACHINE LEARNING RESULTS:
+- Best Model: Linear Regression
+- MAE: 41.98
+- RMSE: 51.57
+- R² Score: -0.0575
+- Forecast Horizon: 7 days and 30 days
+
+---
+
+THIS PROJECT DEMONSTRATES:
+- Data ingestion and pipeline design
+- Data quality handling and transformation
+- SQL-based data modelling (medallion architecture)
+- Business intelligence dashboard design
+- Machine learning for time series forecasting
+- End-to-end project documentation and version control

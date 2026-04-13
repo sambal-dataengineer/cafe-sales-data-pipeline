@@ -1,0 +1,64 @@
+# ─── Python ───────────────────────────────────────────────
+# Byte-compiled / optimised / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# ─── Virtual Environments ─────────────────────────────────
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ─── Jupyter Notebook ─────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ─── Environment / Secrets ────────────────────────────────
+# IMPORTANT: never commit database credentials or API keys
+.env
+.env.local
+.env.*.local
+*.env
+
+# ─── IDE / Editor ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Operating System ─────────────────────────────────────
+.DS_Store          # Mac
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db          # Windows
+desktop.ini
+
+# ─── Distribution / Packaging ─────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ─── Testing ──────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ─── Logs ─────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Data files (keep CSVs, ignore large raw dumps) ───────
+# We WANT to keep our CSVs — so we do NOT ignore *.csv here.
+# If you later have very large files (>100MB), add them below:
+# *.parquet
+# large_dump.sql

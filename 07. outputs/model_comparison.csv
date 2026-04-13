@@ -1,0 +1,4 @@
+Model,MAE ($),RMSE ($),R² Score
+Linear Regression,41.98,51.57,-0.0575
+Random Forest,43.33,55.13,-0.2087
+XGBoost,48.6,59.69,-0.4172
