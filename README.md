@@ -184,26 +184,32 @@ The best-performing model was saved as `best_model_linear_regression.joblib` and
 
 ## 🥇 Gold Layer Tables
 
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| Table | Description | Key Columns |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
+|----------------------------|---------------------------|--------------------------------------------------------|
+| Table | Description | Key Columns | |
+|----------------------------|---------------------------|--------------------------------------------------------|
 | `gold.daily_product_sales` | Daily sales per product | date, item, quantity_sold, revenue |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.daily_sales_summary` | Daily business summary | date, total_revenue, total_orders, avg_order_value, total_quantity |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.product_performance` | Product-level KPIs | item, total_qty_sold, total_revenue, avg_price_per_unit, transaction_count |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.monthly_trends` | Month-over-month analysis | year, month, revenue, order_count, quantity_sold, prev_month_revenue, growth_pct |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.payment_analysis` | Payment method breakdown | payment_method, total_transactions, total_amount, avg_transaction_value |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.location_analysis` | Revenue by location | location, total_revenue, total_orders, total_quantity, avg_order_value |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.ml_features` | Features for ML model | transaction_date, daily_revenue, year, month, day, day_of_week, weekend_flag, |
-| | | lag_1, lag_7, rolling_avg_7 |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
+|----------------------------|---------------------------|--------------------------------------------------------|
+| `gold.daily_sales_summary` | Daily business summary | date, total_revenue, total_orders, avg_order_value, |
+| | | total_quantity |
+|----------------------------|---------------------------|--------------------------------------------------------|
+| `gold.product_performance` | Product-level KPIs | item, total_qty_sold, total_revenue, |
+| | | avg_price_per_unit, transaction_count |
+|----------------------------|---------------------------|--------------------------------------------------------|
+| `gold.monthly_trends` | Month-over-month analysis | year, month, revenue, order_count, quantity_sold, |
+| | | prev_month_revenue, growth_pct |
+|----------------------------|---------------------------|--------------------------------------------------------|
+| `gold.payment_analysis` | Payment method breakdown | payment_method, total_transactions, total_amount, |
+| | | avg_transaction_value |
+|----------------------------|---------------------------|--------------------------------------------------------|
+| `gold.location_analysis` | Revenue by location | location, total_revenue, total_orders, total_quantity, |
+| | | avg_order_value |
+|----------------------------|---------------------------|--------------------------------------------------------|
+| `gold.ml_features` | Features for ML model | transaction_date, daily_revenue, year, month, day, |
+| | | day_of_week, weekend_flag, lag_1, lag_7, |
+| | | rolling_avg_7 |
+|----------------------------|---------------------------|--------------------------------------------------------|
 | `gold.sales_predictions` | ML model output | date, predicted_revenue, model_used |
-|----------------------------|---------------------------|----------------------------------------------------------------------------------|
+|----------------------------|---------------------------|--------------------------------------------------------|
 
 ---
 
