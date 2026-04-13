@@ -66,48 +66,50 @@ Gold Layer
 
 ## 📁 Project Structure
 
+```
 cafe_sales_pipeline/
 │
 ├── data/
-│ ├── dirty_cafe_sales.csv # Original raw dataset
-│ └── cleaned_cafe_sales.csv # Cleaned version (post-Silver layer)
+│   ├── dirty_cafe_sales.csv               # Original raw dataset
+│   └── cleaned_cafe_sales.csv             # Cleaned version (post-Silver layer)
 │
 ├── scripts/
-│ ├── bronze_ingestion.py # Loads raw CSV → PostgreSQL Bronze
-│ ├── dirty_cafe_sales_data_cleaning.py # Standalone cleaning script
-│ └── silver_transformation.py # Cleans bronze → Silver layer
+│   ├── bronze_ingestion.py                # Loads raw CSV → PostgreSQL Bronze
+│   ├── dirty_cafe_sales_data_cleaning.py  # Standalone cleaning script
+│   └── silver_transformation.py          # Cleans bronze → Silver layer
 │
 ├── sql/
-│ ├── bronze/ # SQL for Bronze layer setup
-│ ├── silver/ # SQL for Silver layer setup
-│ └── gold/ # SQL for all 7 Gold layer tables
+│   ├── bronze/                            # SQL for Bronze layer setup
+│   ├── silver/                            # SQL for Silver layer setup
+│   └── gold/                              # SQL for all 7 Gold layer tables
 │
 ├── dashboard/
-│ └── cafe_sales_dashboard.pbix # Power BI dashboard file
+│   └── cafe_sales_dashboard.pbix          # Power BI dashboard file
 │
 ├── notebooks/
-│ └── ml_pipeline.ipynb # ML model training and evaluation
+│   └── ml_pipeline.ipynb                  # ML model training and evaluation
 │
 ├── models/
-│ ├── best_model_linear_regression.joblib # Saved best model
-│ ├── feature_list.txt # Features used in training
-│ └── scaler.joblib # Saved StandardScaler
+│   ├── best_model_linear_regression.joblib  # Saved best model
+│   ├── feature_list.txt                   # Features used in training
+│   └── scaler.joblib                      # Saved StandardScaler
 │
 ├── outputs/
-│ └── model_comparison.csv # MAE / RMSE / R² for all 3 models
+│   └── model_comparison.csv               # MAE / RMSE / R² for all 3 models
 │
 ├── screenshots/
-│ ├── page1_executive_overview.png
-│ ├── page2_product_analysis.png
-│ ├── page3_time_analysis.png
-│ └── page4_payment_location.png
+│   ├── page1_executive_overview.png
+│   ├── page2_product_analysis.png
+│   ├── page3_time_analysis.png
+│   └── page4_payment_location.png
 │
-├── README.md # ← You are here
-├── requirements.txt # Python dependencies
-├── .gitignore # Files excluded from Git
-├── setup_instructions.md # How to reproduce this project
-├── project_summary.txt # Plain-text project summary
-└── LICENSE # MIT License
+├── README.md                              # ← You are here
+├── requirements.txt                       # Python dependencies
+├── .gitignore                             # Files excluded from Git
+├── setup_instructions.md                 # How to reproduce this project
+├── project_summary.txt                   # Plain-text project summary
+└── LICENSE                               # MIT License
+```
 
 ---
 
@@ -184,32 +186,16 @@ The best-performing model was saved as `best_model_linear_regression.joblib` and
 
 ## 🥇 Gold Layer Tables
 
-|----------------------------|---------------------------|--------------------------------------------------------|
-| Table | Description | Key Columns | |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.daily_product_sales` | Daily sales per product | date, item, quantity_sold, revenue |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.daily_sales_summary` | Daily business summary | date, total_revenue, total_orders, avg_order_value, |
-| | | total_quantity |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.product_performance` | Product-level KPIs | item, total_qty_sold, total_revenue, |
-| | | avg_price_per_unit, transaction_count |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.monthly_trends` | Month-over-month analysis | year, month, revenue, order_count, quantity_sold, |
-| | | prev_month_revenue, growth_pct |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.payment_analysis` | Payment method breakdown | payment_method, total_transactions, total_amount, |
-| | | avg_transaction_value |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.location_analysis` | Revenue by location | location, total_revenue, total_orders, total_quantity, |
-| | | avg_order_value |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.ml_features` | Features for ML model | transaction_date, daily_revenue, year, month, day, |
-| | | day_of_week, weekend_flag, lag_1, lag_7, |
-| | | rolling_avg_7 |
-|----------------------------|---------------------------|--------------------------------------------------------|
-| `gold.sales_predictions` | ML model output | date, predicted_revenue, model_used |
-|----------------------------|---------------------------|--------------------------------------------------------|
+| Table                      | Description               | Key Columns                                                                                               |
+| -------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `gold.daily_product_sales` | Daily sales per product   | date, item, quantity_sold, revenue                                                                        |
+| `gold.daily_sales_summary` | Daily business summary    | date, total_revenue, total_orders, avg_order_value, total_quantity                                        |
+| `gold.product_performance` | Product-level KPIs        | item, total_qty_sold, total_revenue, avg_price_per_unit, transaction_count                                |
+| `gold.monthly_trends`      | Month-over-month analysis | year, month, revenue, order_count, quantity_sold, prev_month_revenue, growth_pct                          |
+| `gold.payment_analysis`    | Payment method breakdown  | payment_method, total_transactions, total_amount, avg_transaction_value                                   |
+| `gold.location_analysis`   | Revenue by location       | location, total_revenue, total_orders, total_quantity, avg_order_value                                    |
+| `gold.ml_features`         | Features for ML model     | transaction_date, daily_revenue, year, month, day, day_of_week, weekend_flag, lag_1, lag_7, rolling_avg_7 |
+| `gold.sales_predictions`   | ML model output           | date, predicted_revenue, model_used                                                                       |
 
 ---
 
