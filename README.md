@@ -23,7 +23,7 @@ The project demonstrates real-world data engineering skills including data inges
 
 ## 🏗️ Pipeline Architecture
 
-````text
+```text
 Raw CSV Files
      │
      ▼
@@ -44,22 +44,23 @@ Gold Layer
                              │
                              ▼
                     Future Revenue Predictions
+```
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Category         | Tools / Libraries                                      |
-|------------------|--------------------------------------------------------|
-| Language         | Python 3.10+                                          |
-| Data Processing  | pandas, numpy                                         |
-| Machine Learning | scikit-learn, xgboost, joblib                         |
-| Database ORM     | SQLAlchemy, psycopg2                                  |
-| Visualisation    | matplotlib, seaborn                                   |
-| Database         | PostgreSQL 15 (pgAdmin)                               |
-| BI Dashboard     | Power BI Desktop                                      |
-| Notebook         | Jupyter Notebook / VS Code                            |
-| Version Control  | Git + GitHub                                          |
+| Category         | Tools / Libraries             |
+| ---------------- | ----------------------------- |
+| Language         | Python 3.10+                  |
+| Data Processing  | pandas, numpy                 |
+| Machine Learning | scikit-learn, xgboost, joblib |
+| Database ORM     | SQLAlchemy, psycopg2          |
+| Visualisation    | matplotlib, seaborn           |
+| Database         | PostgreSQL 15 (pgAdmin)       |
+| BI Dashboard     | Power BI Desktop              |
+| Notebook         | Jupyter Notebook / VS Code    |
+| Version Control  | Git + GitHub                  |
 
 ---
 
@@ -68,52 +69,53 @@ Gold Layer
 cafe_sales_pipeline/
 │
 ├── data/
-│   ├── dirty_cafe_sales.csv          # Original raw dataset
-│   └── cleaned_cafe_sales.csv        # Cleaned version (post-Silver layer)
+│ ├── dirty_cafe_sales.csv # Original raw dataset
+│ └── cleaned_cafe_sales.csv # Cleaned version (post-Silver layer)
 │
 ├── scripts/
-│   ├── bronze_ingestion.py           # Loads raw CSV → PostgreSQL Bronze
-│   ├── dirty_cafe_sales_data_cleaning.py  # Standalone cleaning script
-│   └── silver_transformation.py     # Cleans bronze → Silver layer
+│ ├── bronze_ingestion.py # Loads raw CSV → PostgreSQL Bronze
+│ ├── dirty_cafe_sales_data_cleaning.py # Standalone cleaning script
+│ └── silver_transformation.py # Cleans bronze → Silver layer
 │
 ├── sql/
-│   ├── bronze/                       # SQL for Bronze layer setup
-│   ├── silver/                       # SQL for Silver layer setup
-│   └── gold/                         # SQL for all 7 Gold layer tables
+│ ├── bronze/ # SQL for Bronze layer setup
+│ ├── silver/ # SQL for Silver layer setup
+│ └── gold/ # SQL for all 7 Gold layer tables
 │
 ├── dashboard/
-│   └── cafe_sales_dashboard.pbix     # Power BI dashboard file
+│ └── cafe_sales_dashboard.pbix # Power BI dashboard file
 │
 ├── notebooks/
-│   └── ml_pipeline.ipynb             # ML model training and evaluation
+│ └── ml_pipeline.ipynb # ML model training and evaluation
 │
 ├── models/
-│   ├── best_model_linear_regression.joblib  # Saved best model
-│   ├── feature_list.txt              # Features used in training
-│   └── scaler.joblib                 # Saved StandardScaler
+│ ├── best_model_linear_regression.joblib # Saved best model
+│ ├── feature_list.txt # Features used in training
+│ └── scaler.joblib # Saved StandardScaler
 │
 ├── outputs/
-│   └── model_comparison.csv          # MAE / RMSE / R² for all 3 models
+│ └── model_comparison.csv # MAE / RMSE / R² for all 3 models
 │
 ├── screenshots/
-│   ├── page1_executive_overview.png
-│   ├── page2_product_analysis.png
-│   ├── page3_time_analysis.png
-│   └── page4_payment_location.png
+│ ├── page1_executive_overview.png
+│ ├── page2_product_analysis.png
+│ ├── page3_time_analysis.png
+│ └── page4_payment_location.png
 │
-├── README.md                         # ← You are here
-├── requirements.txt                  # Python dependencies
-├── .gitignore                        # Files excluded from Git
-├── setup_instructions.md             # How to reproduce this project
-├── project_summary.txt               # Plain-text project summary
-└── LICENSE                           # MIT License
+├── README.md # ← You are here
+├── requirements.txt # Python dependencies
+├── .gitignore # Files excluded from Git
+├── setup_instructions.md # How to reproduce this project
+├── project_summary.txt # Plain-text project summary
+└── LICENSE # MIT License
 
 ---
 
 ## 🔄 Pipeline Layers — Detailed
 
 ### Layer 1 — Bronze (Raw Ingestion)
-**Script:** `scripts/bronze_ingestion.py`
+
+**Script:** `scripts/bronze_ingestion.py`  
 **Output table:** `bronze.raw_cafe_sales`
 
 Loads the raw CSV file (`dirty_cafe_sales.csv`) into PostgreSQL as-is. No cleaning is performed — the Bronze layer preserves the original data in its messy state, acting as a historical record. Uses `pandas` to read the CSV and `SQLAlchemy` + `psycopg2` to write to PostgreSQL.
@@ -121,11 +123,13 @@ Loads the raw CSV file (`dirty_cafe_sales.csv`) into PostgreSQL as-is. No cleani
 ---
 
 ### Layer 2 — Silver (Cleaning & Transformation)
-**Script:** `scripts/silver_transformation.py`
-**Input table:** `bronze.raw_cafe_sales`
+
+**Script:** `scripts/silver_transformation.py`  
+**Input table:** `bronze.raw_cafe_sales`  
 **Output table:** `silver.cleaned_cafe_sales`
 
 Pulls raw data from the Bronze layer and applies a full cleaning pipeline:
+
 - Handles null/missing values
 - Removes duplicate records
 - Fixes data types (dates, numerics)
@@ -135,8 +139,9 @@ Pulls raw data from the Bronze layer and applies a full cleaning pipeline:
 ---
 
 ### Layer 3 — Gold (Analytics-Ready Tables)
-**SQL files:** `sql/gold/`
-**Input:** `silver.cleaned_cafe_sales`
+
+**SQL files:** `sql/gold/`  
+**Input:** `silver.cleaned_cafe_sales`  
 **Output:** 7 gold tables (see section below)
 
 Transforms cleaned Silver data into purpose-built analytical tables. Each table is designed to answer specific business questions and power specific dashboard visuals or ML features.
@@ -144,25 +149,29 @@ Transforms cleaned Silver data into purpose-built analytical tables. Each table 
 ---
 
 ### Layer 4 — Power BI Dashboard
-**File:** `dashboard/cafe_sales_dashboard.pbix`
+
+**File:** `dashboard/cafe_sales_dashboard.pbix`  
 **Connected to:** PostgreSQL Gold schema
 
 A 4-page interactive business intelligence dashboard:
-| Page | Title | Key Visuals |
-|------|-------|-------------|
-| 1 | Executive Overview | KPI cards, revenue trend line, top products bar chart |
-| 2 | Product Analysis | Product table, donut chart, revenue bar chart |
-| 3 | Time Analysis | Daily/monthly trend lines, day-of-week heatmap |
-| 4 | Payment & Location | Payment method breakdown, location revenue comparison |
+
+| Page | Title              | Key Visuals                                           |
+| ---- | ------------------ | ----------------------------------------------------- |
+| 1    | Executive Overview | KPI cards, revenue trend line, top products bar chart |
+| 2    | Product Analysis   | Product table, donut chart, revenue bar chart         |
+| 3    | Time Analysis      | Daily/monthly trend lines, day-of-week heatmap        |
+| 4    | Payment & Location | Payment method breakdown, location revenue comparison |
 
 ---
 
 ### Layer 5 — Machine Learning
-**Notebook:** `notebooks/ml_pipeline.ipynb`
-**Input:** `gold.ml_features`
+
+**Notebook:** `notebooks/ml_pipeline.ipynb`  
+**Input:** `gold.ml_features`  
 **Output:** `gold.sales_predictions`
 
 Three regression models were trained to predict future daily revenue:
+
 - **Linear Regression** — baseline model
 - **Random Forest Regressor** — ensemble tree model
 - **XGBoost Regressor** — gradient boosting model
@@ -176,24 +185,24 @@ The best-performing model was saved as `best_model_linear_regression.joblib` and
 ## 🥇 Gold Layer Tables
 
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| Table                      | Description               | Key Columns                                                                      |
+| Table | Description | Key Columns |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.daily_product_sales` | Daily sales per product   | date, item, quantity_sold, revenue                                               |
+| `gold.daily_product_sales` | Daily sales per product | date, item, quantity_sold, revenue |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.daily_sales_summary` | Daily business summary    | date, total_revenue, total_orders, avg_order_value, total_quantity               |
+| `gold.daily_sales_summary` | Daily business summary | date, total_revenue, total_orders, avg_order_value, total_quantity |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.product_performance` | Product-level KPIs        | item, total_qty_sold, total_revenue, avg_price_per_unit, transaction_count       |
+| `gold.product_performance` | Product-level KPIs | item, total_qty_sold, total_revenue, avg_price_per_unit, transaction_count |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.monthly_trends`      | Month-over-month analysis | year, month, revenue, order_count, quantity_sold, prev_month_revenue, growth_pct |
+| `gold.monthly_trends` | Month-over-month analysis | year, month, revenue, order_count, quantity_sold, prev_month_revenue, growth_pct |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.payment_analysis`    | Payment method breakdown  | payment_method, total_transactions, total_amount, avg_transaction_value          |
+| `gold.payment_analysis` | Payment method breakdown | payment_method, total_transactions, total_amount, avg_transaction_value |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.location_analysis`   | Revenue by location       | location, total_revenue, total_orders, total_quantity, avg_order_value           |
+| `gold.location_analysis` | Revenue by location | location, total_revenue, total_orders, total_quantity, avg_order_value |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.ml_features`         | Features for ML model     | transaction_date, daily_revenue, year, month, day, day_of_week, weekend_flag,    |
-|                            |                           | lag_1, lag_7, rolling_avg_7                                                      |
+| `gold.ml_features` | Features for ML model | transaction_date, daily_revenue, year, month, day, day_of_week, weekend_flag, |
+| | | lag_1, lag_7, rolling_avg_7 |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
-| `gold.sales_predictions`   | ML model output           | date, predicted_revenue, model_used                                              |
+| `gold.sales_predictions` | ML model output | date, predicted_revenue, model_used |
 |----------------------------|---------------------------|----------------------------------------------------------------------------------|
 
 ---
@@ -201,15 +210,19 @@ The best-performing model was saved as `best_model_linear_regression.joblib` and
 ## 📸 Dashboard Preview
 
 ### Page 1 — Executive Overview
+
 ![Executive Overview](screenshots/page1_executive_overview.png)
 
 ### Page 2 — Product Analysis
+
 ![Product Analysis](screenshots/page2_product_analysis.png)
 
 ### Page 3 — Time Analysis
+
 ![Time Analysis](screenshots/page3_time_analysis.png)
 
 ### Page 4 — Payment & Location Insights
+
 ![Payment & Location](screenshots/page4_payment_location.png)
 
 ---
@@ -219,6 +232,7 @@ The best-performing model was saved as `best_model_linear_regression.joblib` and
 ### Prerequisites
 
 Before you begin, make sure you have these installed:
+
 - Python 3.10+ → [python.org](https://www.python.org/downloads/)
 - PostgreSQL 15 → [postgresql.org](https://www.postgresql.org/download/)
 - pgAdmin 4 → [pgadmin.org](https://www.pgadmin.org/download/)
@@ -232,7 +246,7 @@ Before you begin, make sure you have these installed:
 ```bash
 git clone https://github.com/YOUR-USERNAME/cafe-sales-data-pipeline.git
 cd cafe-sales-data-pipeline
-````
+```
 
 ### Step 2 — Set up a Python virtual environment
 
@@ -313,8 +327,8 @@ Open and run `notebooks/ml_pipeline.ipynb` cell by cell in Jupyter or VS Code.
 **Sambal Agarwal**  
 Aspiring Data Engineer | Data Engineering • Analytics • Machine Learning
 
-- 🔗 GitHub: https://github.com/Sambal1234
-- 💼 LinkedIn: https://www.linkedin.com/in/sambal-agarwal-843a43339/
+- 🔗 GitHub: [github.com/sambal-dataengineer](https://github.com/sambal-dataengineer)
+- 💼 LinkedIn: [linkedin.com/in/sambal-agarwal-843a43339](https://www.linkedin.com/in/sambal-agarwal-843a43339/)
 - 📧 Email: sambalagarwal@gmail.com
 
 > 🚀 Open to internships and entry-level roles in Data Engineering / Analytics
